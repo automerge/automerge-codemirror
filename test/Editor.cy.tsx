@@ -398,12 +398,12 @@ describe("<Editor />", () => {
 function expectedHtml(lines: string[], activeIndex = 0): string {
   return lines
     .map((line, index) => {
-      const active = index === activeIndex ? "cm-activeLine " : ""
+      const active = index === activeIndex ? " cm-activeLine" : ""
       let lineHtml = line
       if (lineHtml === "") {
         lineHtml = "<br>"
       }
-      return `<div class="${active}cm-line">${lineHtml}</div>`
+      return `<div class="cm-line${active}">${lineHtml}</div>`
     })
     .join("")
 }

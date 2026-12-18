@@ -1,5 +1,5 @@
 node_modules
-yarn-error.log
+npm-debug.log*
 dist/
 cypress/videos
 cypress/screenshots
