@@ -1,7 +1,7 @@
 import * as A from "@automerge/automerge"
 import { Text, Transaction } from "@codemirror/state"
 import { isReconcileTx } from "./plugin.js"
-import { type DocHandle } from "./DocHandle.js"
+import { type DocHandle, docOf } from "./DocHandle.js"
 
 export const applyCmTransactionsToAmHandle = (
   handle: DocHandle<unknown>,
@@ -16,7 +16,12 @@ export const applyCmTransactionsToAmHandle = (
     return
   }
 
-  handle.change((doc: A.Doc<unknown>) => {
+  // In automerge-repo 3.x `change` returns a promise which resolves once the
+  // change is stored. The change itself (and the "change" event) happens
+  // synchronously, which is all we need here, so we don't wait for it.
+  // Attach a rejection handler so a persistence failure doesn't produce an
+  // unhandled promise rejection on every subsequent keystroke.
+  const result = handle.change((doc: A.Doc<unknown>) => {
     transactionsWithChanges.forEach(tr => {
       tr.changes.iterChanges(
         (
@@ -33,6 +38,11 @@ export const applyCmTransactionsToAmHandle = (
       )
     })
   })
+  if (result && typeof result.catch === "function") {
+    result.catch(err => {
+      console.error("automerge-codemirror: handle.change failed", err)
+    })
+  }
 
-  return A.getHeads(handle.doc())
+  return A.getHeads(docOf(handle))
 }
