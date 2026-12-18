@@ -17,7 +17,8 @@
     "watch": "tsc-watch -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "prettier": "prettier '**/*.{ts,tsx,}' --check",
+    "prettier": "prettier '**/*.{ts,tsx,mjs}' --check",
+    "test:release": "node --test scripts/release.test.mjs",
     "cypress:open": "cypress open --browser firefox --component"
   },
   "files": [
