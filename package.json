@@ -3,17 +3,27 @@
   "version": "0.2.0",
   "type": "module",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automerge/automerge-codemirror.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "yarn tsc -p tsconfig.build.json",
-    "watch": "yarn tsc-watch -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc-watch -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "prettier": "prettier '**/*.{ts,tsx,}' --check",
     "cypress:open": "cypress open --browser firefox --component"
   },
   "files": [
-    "dist/**/*.ts",
-    "dist/**/*.js"
+    "dist/**/*.d.ts",
+    "dist/**/*.js",
+    "dist/**/*.js.map"
   ],
   "dependencies": {
     "@automerge/automerge": "^3.0.0",
