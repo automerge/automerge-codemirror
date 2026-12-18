@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 0.3.0
+
 - Support `@automerge/automerge-repo` 3.x. The `DocHandle` interface now allows
   `doc()` to return `undefined` and `change()` to return a promise, which
   matches the 3.x `DocHandle` (2.x handles still work). The plugin throws
