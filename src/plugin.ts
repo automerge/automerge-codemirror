@@ -3,7 +3,7 @@ import { EditorView, ViewPlugin, ViewUpdate } from "@codemirror/view"
 import { Transaction, Annotation } from "@codemirror/state"
 import { applyCmTransactionsToAmHandle } from "./codeMirrorToAm.js"
 import { applyAmPatchesToCm } from "./amToCodemirror.js"
-import { DocHandle } from "./DocHandle.js"
+import { DocHandle, docOf } from "./DocHandle.js"
 
 export const reconcileAnnotationType = Annotation.define<unknown>()
 
@@ -24,11 +24,14 @@ export const automergeSyncPlugin = ({
       "ensure the handle is ready before initializing the automergeSyncPlugin"
     )
   }
+  // Check this here, rather than when the view creates the plugin, because
+  // codemirror catches and logs errors thrown while constructing plugins
+  docOf(handle)
 
   return ViewPlugin.fromClass(
     class {
       view: EditorView
-      reconciledHeads = A.getHeads(handle.doc())
+      reconciledHeads = A.getHeads(docOf(handle))
       isProcessingCmTransaction = false
 
       constructor(view: EditorView) {
@@ -43,18 +46,20 @@ export const automergeSyncPlugin = ({
         // changes that are created through the transaction are ignored in the change listener on the handle
         this.isProcessingCmTransaction = true
 
-        const newHeads = applyCmTransactionsToAmHandle(
-          handle,
-          path,
-          update.transactions as Transaction[]
-        )
+        try {
+          const newHeads = applyCmTransactionsToAmHandle(
+            handle,
+            path,
+            update.transactions as Transaction[]
+          )
 
-        if (newHeads) {
-          this.reconciledHeads = newHeads
+          if (newHeads) {
+            this.reconciledHeads = newHeads
+          }
+        } finally {
+          // finish processing transaction
+          this.isProcessingCmTransaction = false
         }
-
-        // finish processing transaction
-        this.isProcessingCmTransaction = false
       }
 
       onChange = () => {
@@ -63,14 +68,15 @@ export const automergeSyncPlugin = ({
           return
         }
 
-        const currentHeads = A.getHeads(handle.doc())
+        const doc = docOf(handle)
+        const currentHeads = A.getHeads(doc)
         if (A.equals(currentHeads, this.reconciledHeads)) {
           return
         }
 
         // get the diff between the reconciled heads and the new heads
         // and apply that to the codemirror doc
-        const patches = A.diff(handle.doc(), this.reconciledHeads, currentHeads)
+        const patches = A.diff(doc, this.reconciledHeads, currentHeads)
         applyAmPatchesToCm(this.view, path, patches)
         this.reconciledHeads = currentHeads
       }

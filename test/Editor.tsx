@@ -18,8 +18,7 @@ export function Editor({ handle }: EditorProps) {
       return
     }
 
-    const doc = handle.doc()
-    const source = doc.text
+    const source = handle.doc()?.text ?? ""
     const view = new EditorView({
       doc: source,
       extensions: [
