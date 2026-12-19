@@ -14,7 +14,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "watch": "tsc-watch -p tsconfig.build.json",
+    "watch": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "format": "oxfmt",
@@ -43,8 +43,7 @@
     "oxlint": "^1.98.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tsc-watch": "^6.2.1",
-    "typescript": "^5.8.3",
+    "typescript": "^7.1.2",
     "vite": "^6.3.5",
     "vite-plugin-top-level-await": "^1.5.0",
     "vite-plugin-wasm": "^3.4.1"

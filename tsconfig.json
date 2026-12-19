@@ -17,7 +17,7 @@
     "outDir": "./dist",
     "declaration": true,
     "sourceMap": true,
-    "types": ["cypress", "node"]
+    "types": ["cypress"]
   },
   "include": ["src/**/*.ts", "test/**/*.tsx"]
 }
