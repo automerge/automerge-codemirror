@@ -76,7 +76,7 @@ jobs:
           cache: npm
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           component: true
           browser: firefox
