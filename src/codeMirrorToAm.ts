@@ -6,10 +6,10 @@ import { type DocHandle, docOf } from "./DocHandle.js"
 export const applyCmTransactionsToAmHandle = (
   handle: DocHandle<unknown>,
   path: A.Prop[],
-  transactions: Transaction[]
+  transactions: Transaction[],
 ): A.Heads | undefined => {
   const transactionsWithChanges = transactions.filter(
-    tr => !isReconcileTx(tr) && !tr.changes.empty
+    tr => !isReconcileTx(tr) && !tr.changes.empty,
   )
 
   if (transactionsWithChanges.length === 0) {
@@ -29,12 +29,12 @@ export const applyCmTransactionsToAmHandle = (
           toA: number,
           fromB: number,
           _toB: number,
-          inserted: Text
+          inserted: Text,
         ) => {
           // We are cloning the path as `am.splice` calls `.unshift` on it, modifying it in place,
           // causing the path to be broken on subsequent changes
           A.splice(doc, path.slice(), fromB, toA - fromA, inserted.toString())
-        }
+        },
       )
     })
   })

@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 set -e
-npm run prettier
+npm run format:check
 npm run lint
 npm run typecheck
 npm run test:release

@@ -26,9 +26,9 @@
 
   // Convert an automerge-repo 1.0 DocHandle to the interface this plugin expects
   function makeHandle<T>(h: RepoHandle<T>): DocHandle<T> {
-      return Object.assign({}, h, {
-          doc: () => h.docSync(),
-      })
+    return Object.assign({}, h, {
+      doc: () => h.docSync(),
+    })
   }
   ```
 

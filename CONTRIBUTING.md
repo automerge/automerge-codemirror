@@ -7,7 +7,7 @@ npm install
 npm run build
 npm run typecheck
 npm run lint
-npm run prettier
+npm run format:check
 npm run test:release
 ```
 

@@ -21,7 +21,7 @@ export const automergeSyncPlugin = ({
 }: AutomergeSyncPluginConfig) => {
   if (!handle.isReady()) {
     throw new Error(
-      "ensure the handle is ready before initializing the automergeSyncPlugin"
+      "ensure the handle is ready before initializing the automergeSyncPlugin",
     )
   }
   // Check this here, rather than when the view creates the plugin, because
@@ -50,7 +50,7 @@ export const automergeSyncPlugin = ({
           const newHeads = applyCmTransactionsToAmHandle(
             handle,
             path,
-            update.transactions as Transaction[]
+            update.transactions as Transaction[],
           )
 
           if (newHeads) {
@@ -84,6 +84,6 @@ export const automergeSyncPlugin = ({
       destroy() {
         handle.off("change", this.onChange)
       }
-    }
+    },
   )
 }

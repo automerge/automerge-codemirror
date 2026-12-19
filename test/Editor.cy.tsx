@@ -34,7 +34,7 @@ describe("<Editor />", () => {
       mount(<Editor handle={handle} />)
       cy.get("div.cm-content").should(
         "have.html",
-        expectedHtml(["Hello World"])
+        expectedHtml(["Hello World"]),
       )
     })
   })
@@ -44,7 +44,7 @@ describe("<Editor />", () => {
       mount(<Editor handle={handle} />)
       cy.get("div.cm-content").should(
         "have.html",
-        expectedHtml(["Hello World", "Goodbye World"])
+        expectedHtml(["Hello World", "Goodbye World"]),
       )
     })
   })
@@ -55,13 +55,13 @@ describe("<Editor />", () => {
         mount(<Editor handle={handle} />)
         cy.get("div.cm-content").should(
           "have.html",
-          expectedHtml(["Hello World"])
+          expectedHtml(["Hello World"]),
         )
 
         cy.get("div.cm-content").type("!")
         cy.get("div.cm-content").should(
           "have.html",
-          expectedHtml(["Hello World!"])
+          expectedHtml(["Hello World!"]),
         )
         cy.wait(0).then(() => {
           const doc = handle.doc()
@@ -82,7 +82,7 @@ describe("<Editor />", () => {
             assert.equal(doc?.text, "Hello World!\n\n.")
             cy.get("div.cm-content").should(
               "have.html",
-              expectedHtml(["Hello World!", "", "."], 2)
+              expectedHtml(["Hello World!", "", "."], 2),
             )
           })
         })
@@ -107,7 +107,7 @@ describe("<Editor />", () => {
         cy.get("div.cm-content").focus().type("{alt+downArrow}")
         cy.get("div.cm-content").should(
           "have.html",
-          expectedHtml(["World", "Hello"], 1)
+          expectedHtml(["World", "Hello"], 1),
         )
         cy.wait(0).then(() => {
           const doc = handle.doc()
@@ -126,7 +126,7 @@ describe("<Editor />", () => {
         cy.get("div.cm-content>.cm-line").eq(0).click()
         cy.get("div.cm-content").should(
           "have.html",
-          expectedHtml(["ello Lines", "orld Lines", "here! Lines"], 0)
+          expectedHtml(["ello Lines", "orld Lines", "here! Lines"], 0),
         )
         cy.wait(0).then(() => {
           const doc = handle.doc()
@@ -149,7 +149,7 @@ describe("<Editor />", () => {
           .then(async () => {
             cy.get("div.cm-content").should(
               "have.html",
-              expectedHtml(["Hello Happy World!"])
+              expectedHtml(["Hello Happy World!"]),
             )
           })
       })
@@ -165,7 +165,7 @@ describe("<Editor />", () => {
           .then(() => {
             cy.get("div.cm-content").should(
               "have.html",
-              expectedHtml(["Hello World!!"])
+              expectedHtml(["Hello World!!"]),
             )
           })
 
@@ -183,7 +183,7 @@ describe("<Editor />", () => {
           .then(() => {
             cy.get("div.cm-content").should(
               "have.html",
-              expectedHtml(["Hello Happy World!!"])
+              expectedHtml(["Hello Happy World!!"]),
             )
           })
 
@@ -198,7 +198,7 @@ describe("<Editor />", () => {
           .then(() => {
             cy.get("div.cm-content").should(
               "have.html",
-              expectedHtml(["Hello hello Happy World!!"])
+              expectedHtml(["Hello hello Happy World!!"]),
             )
           })
       })
@@ -216,7 +216,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello World! You there?"])
+            expectedHtml(["Hello World! You there?"]),
           )
 
           cy.wait(0).then(() => {
@@ -227,7 +227,7 @@ describe("<Editor />", () => {
           triggerUndo()
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello World!"])
+            expectedHtml(["Hello World!"]),
           )
 
           cy.wait(0).then(() => {
@@ -244,7 +244,7 @@ describe("<Editor />", () => {
 
         cy.get("div.cm-content").should(
           "have.html",
-          expectedHtml(["Hello World!"])
+          expectedHtml(["Hello World!"]),
         )
 
         cy.wait(0).then(() => {
@@ -254,7 +254,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello Happy World!"])
+            expectedHtml(["Hello Happy World!"]),
           )
 
           cy.wait(0).then(() => {
@@ -265,7 +265,7 @@ describe("<Editor />", () => {
           triggerUndo()
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello World!"])
+            expectedHtml(["Hello World!"]),
           )
 
           cy.wait(0).then(() => {
@@ -286,7 +286,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello World! You there?"])
+            expectedHtml(["Hello World! You there?"]),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -297,7 +297,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello World!"])
+            expectedHtml(["Hello World!"]),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -308,7 +308,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["Hello World! You there?"])
+            expectedHtml(["Hello World! You there?"]),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -325,12 +325,12 @@ describe("<Editor />", () => {
         cy.wait(0).then(() => {
           cy.get("div.cm-content").click()
           cy.get("div.cm-content").type(
-            "You there?\nIn the mirror\nlooking back"
+            "You there?\nIn the mirror\nlooking back",
           )
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?", "In the mirror", "looking back"], 2)
+            expectedHtml(["You there?", "In the mirror", "looking back"], 2),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -341,7 +341,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?", "In the mirror"], 1)
+            expectedHtml(["You there?", "In the mirror"], 1),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -352,7 +352,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?"])
+            expectedHtml(["You there?"]),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -371,7 +371,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?"])
+            expectedHtml(["You there?"]),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -382,7 +382,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?", "In the mirror"], 1)
+            expectedHtml(["You there?", "In the mirror"], 1),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -393,7 +393,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?!", "In the mirror"], 0)
+            expectedHtml(["You there?!", "In the mirror"], 0),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -404,7 +404,7 @@ describe("<Editor />", () => {
 
           cy.get("div.cm-content").should(
             "have.html",
-            expectedHtml(["You there?!", "In the mirror"], 0)
+            expectedHtml(["You there?!", "In the mirror"], 0),
           )
           cy.wait(0).then(() => {
             const doc = handle.doc()
@@ -421,7 +421,7 @@ describe("<Editor />", () => {
         const sub = handle.sub("text")
         assertThrows(
           () => automergeSyncPlugin({ handle: sub, path: [] }),
-          "root of an Automerge document"
+          "root of an Automerge document",
         )
       })
     })
@@ -431,7 +431,7 @@ describe("<Editor />", () => {
         const sub = handle.sub("missing" as keyof TextDoc)
         assertThrows(
           () => automergeSyncPlugin({ handle: sub, path: ["text"] }),
-          "root of an Automerge document"
+          "root of an Automerge document",
         )
       })
     })
@@ -448,7 +448,7 @@ function assertThrows(fn: () => void, expectedMessage: string) {
   assert.isDefined(thrown, "expected function to throw")
   assert.include(
     thrown instanceof Error ? thrown.message : String(thrown),
-    expectedMessage
+    expectedMessage,
   )
 }
 
