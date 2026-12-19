@@ -16,7 +16,7 @@
     "build": "tsc -p tsconfig.build.json",
     "watch": "tsc-watch -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "prettier": "prettier '**/*.{ts,tsx,mjs}' --check",
     "test:release": "node --test scripts/release.test.mjs",
     "cypress:open": "cypress open --browser firefox --component"
@@ -35,12 +35,10 @@
   "devDependencies": {
     "@automerge/automerge-repo": "^3.0.0",
     "@types/react": "^18.2.79",
-    "@typescript-eslint/eslint-plugin": "^8.32.1",
-    "@typescript-eslint/parser": "^8.32.1",
     "@vitejs/plugin-react": "^4.4.1",
     "cypress": "^14.3.3",
-    "eslint": "^8.43.0",
     "ist": "^1.1.7",
+    "oxlint": "^1.98.0",
     "prettier": "^2.8.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
