@@ -28,7 +28,7 @@ export function docOf<T>(handle: DocHandle<T>): A.Doc<T> {
   const doc = handle.doc()
   if (doc === undefined || !A.isAutomerge(doc)) {
     throw new Error(
-      "the handle passed to automergeSyncPlugin does not point to the root of an Automerge document; pass a root handle and use the path option"
+      "the handle passed to automergeSyncPlugin does not point to the root of an Automerge document; pass a root handle and use the path option",
     )
   }
   return doc

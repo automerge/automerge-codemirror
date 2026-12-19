@@ -32,8 +32,8 @@ jobs:
         run: npm ci
       - name: Check version format
         run: node scripts/release.mjs check
-      - name: Prettier
-        run: npm run prettier
+      - name: Format check
+        run: npm run format:check
       - name: Typecheck
         run: npm run typecheck
       - name: Lint

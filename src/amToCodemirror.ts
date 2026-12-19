@@ -13,7 +13,7 @@ import { reconcileAnnotationType } from "./plugin.js"
 export const applyAmPatchesToCm = (
   view: EditorView,
   target: Prop[],
-  patches: Patch[]
+  patches: Patch[],
 ) => {
   let selection = view.state.selection
 
@@ -37,7 +37,7 @@ export const applyAmPatchesToCm = (
 function handlePatch(
   patch: Patch,
   target: Prop[],
-  state: EditorState
+  state: EditorState,
 ): ChangeSpec | null {
   if (patch.action === "insert") {
     return handleInsert(target, patch)
@@ -63,7 +63,7 @@ function handleInsert(target: Prop[], patch: InsertPatch): Array<ChangeSpec> {
 
 function handleSplice(
   target: Prop[],
-  patch: SpliceTextPatch
+  patch: SpliceTextPatch,
 ): Array<ChangeSpec> {
   const index = charPath(target, patch.path)
   if (index == null) {
@@ -84,7 +84,7 @@ function handleDel(target: Prop[], patch: DelPatch): Array<ChangeSpec> {
 function handlePut(
   target: Prop[],
   patch: PutPatch,
-  state: EditorState
+  state: EditorState,
 ): Array<ChangeSpec> {
   const index = charPath(target, [...patch.path, 0])
   if (index == null) {

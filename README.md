@@ -44,10 +44,10 @@ stored; the plugin applies changes synchronously and doesn't wait for it.
 This codemirror plugin is intended for use with `automerge-repo` 2.0 or later. That
 means that the interface it expects to be passed as the `handle` argument
 matches the signature of the `DocHandle` interface in `automerge-repo` 2.x and 3.x.
-The main difference with `automerge-repo` 1.0 is that the automerge 1.0 
+The main difference with `automerge-repo` 1.0 is that the automerge 1.0
 `DocHandle.doc` method is asynchronous. If you can't upgrade to
 `automerge-repo` 2.0 then you can get around this by wrapping the 1.0 handle
-in an object which uses the 1.0 `DocHandle.docSync` method to implement the 
+in an object which uses the 1.0 `DocHandle.docSync` method to implement the
 `DocHandle.doc` method. Like so:
 
 ```typescript
@@ -56,8 +56,8 @@ import { type DocHandle as RepoHandle } from "@automerge/automerge-repo"
 
 // Convert an automerge-repo 1.0 DocHandle to the interface this plugin expects
 function makeHandle<T>(h: RepoHandle<T>): DocHandle<T> {
-    return Object.assign({}, h, {
-        doc: () => h.docSync(),
-    })
+  return Object.assign({}, h, {
+    doc: () => h.docSync(),
+  })
 }
 ```

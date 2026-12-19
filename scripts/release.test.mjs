@@ -38,7 +38,7 @@ describe("parseVersion & distTagForVersion", () => {
   it("maps other prerelease channels to their channel name", () => {
     assert.equal(
       distTagForVersion(parseVersion("1.0.0-experimental.3")),
-      "experimental"
+      "experimental",
     )
     assert.equal(distTagForVersion(parseVersion("0.3.0-canary.0")), "canary")
   })
@@ -108,14 +108,14 @@ Not a real heading
 Not a real heading
 \`\`\`
 
-- Another item`
+- Another item`,
     )
   })
 
   it("extracts plain heading and strips trailing reference links", () => {
     assert.equal(
       extractChangelogSection(sample, "0.2.0"),
-      "- Update the automerge dependency to 3.0.0"
+      "- Update the automerge dependency to 3.0.0",
     )
   })
 
@@ -129,8 +129,8 @@ describe("CLI commands", () => {
     const pkg = JSON.parse(
       readFileSync(
         fileURLToPath(new URL("../package.json", import.meta.url)),
-        "utf8"
-      )
+        "utf8",
+      ),
     )
     const ok = runScript(["check", "--tag", `v${pkg.version}`])
     assert.equal(ok.status, 0, ok.stderr)
@@ -172,7 +172,7 @@ describe("CLI commands", () => {
 
       writeFileSync(
         path.join(repoDir, "package.json"),
-        JSON.stringify({ name: "pkg", version: "0.1.0" }) + "\n"
+        JSON.stringify({ name: "pkg", version: "0.1.0" }) + "\n",
       )
       git(["add", "package.json"])
       git(["commit", "-m", "v0.1.0"])
@@ -180,7 +180,7 @@ describe("CLI commands", () => {
 
       writeFileSync(
         path.join(repoDir, "package.json"),
-        JSON.stringify({ name: "pkg", version: "0.2.0" }) + "\n"
+        JSON.stringify({ name: "pkg", version: "0.2.0" }) + "\n",
       )
       git(["add", "package.json"])
       git(["commit", "-m", "v0.2.0"])
@@ -193,7 +193,7 @@ describe("CLI commands", () => {
       assert.equal(changed.status, 0, changed.stderr)
       assert.equal(
         readFileSync(outputFile, "utf8"),
-        "changed=true\ntag=v0.2.0\n"
+        "changed=true\ntag=v0.2.0\n",
       )
 
       const unchanged = runScript(["changed", "--github-output", c2, c2], {

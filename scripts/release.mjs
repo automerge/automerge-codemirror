@@ -28,8 +28,8 @@ export function parseVersion(text) {
   if (!match) {
     throw new Error(
       `Invalid version ${JSON.stringify(
-        text
-      )}; expected X.Y.Z or X.Y.Z-<channel>.n`
+        text,
+      )}; expected X.Y.Z or X.Y.Z-<channel>.n`,
     )
   }
   const [, channel, n] = match
@@ -45,7 +45,7 @@ export function parseVersion(text) {
 export function parseTag(tag) {
   if (typeof tag !== "string" || !tag.startsWith("v")) {
     throw new Error(
-      `Expected release tag vX.Y.Z or vX.Y.Z-<channel>.n, got: ${String(tag)}`
+      `Expected release tag vX.Y.Z or vX.Y.Z-<channel>.n, got: ${String(tag)}`,
     )
   }
   const version = parseVersion(tag.slice(1))
@@ -61,7 +61,7 @@ export function distTagForVersion(version) {
 export function extractChangelogSection(contents, version) {
   const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
   const targetHeading = new RegExp(
-    `^##\\s+(?:\\[${escaped}\\]|${escaped})(?:\\s|$)`
+    `^##\\s+(?:\\[${escaped}\\]|${escaped})(?:\\s|$)`,
   )
   const lines = contents.replace(/\r\n/g, "\n").split("\n")
 
@@ -129,7 +129,7 @@ function readPackageVersion(contents, source) {
 function readWorkingTreeVersion() {
   return readPackageVersion(
     readFileSync(PACKAGE_JSON_PATH, "utf8"),
-    "package.json"
+    "package.json",
   )
 }
 
@@ -172,7 +172,7 @@ function cmdCheck(args) {
     const parsed = parseTag(tag)
     if (parsed.version.text !== pkgVersion.text) {
       throw new Error(
-        `Tag ${tag} does not match package.json version ${pkgVersion.text}`
+        `Tag ${tag} does not match package.json version ${pkgVersion.text}`,
       )
     }
   }
@@ -224,7 +224,7 @@ function cmdChanged(args) {
     console.log(
       changed
         ? `package.json version changed to ${afterVersion.text} (${tag})`
-        : `package.json version unchanged (${afterVersion.text})`
+        : `package.json version unchanged (${afterVersion.text})`,
     )
     return
   }
@@ -244,13 +244,13 @@ function cmdTag(args) {
   const tag = `v${version.text}`
   const existing = git(
     ["rev-parse", "--verify", "--quiet", `refs/tags/${tag}^{commit}`],
-    { allowFailure: true }
+    { allowFailure: true },
   )
   if (existing.status === 0) {
     const existingCommit = existing.stdout.trim()
     if (existingCommit !== commit) {
       throw new Error(
-        `Tag ${tag} already points to ${existingCommit}, not ${commit}`
+        `Tag ${tag} already points to ${existingCommit}, not ${commit}`,
       )
     }
   } else {
