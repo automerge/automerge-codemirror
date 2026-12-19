@@ -55,7 +55,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           component: true
           # CodeMirror uses a contenteditable div to render the editor, but
