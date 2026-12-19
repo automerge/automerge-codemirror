@@ -1,5 +1,17 @@
 ## Unreleased
 
+## 0.4.0
+
+- **Breaking:** Moved `@codemirror/state` and `@codemirror/view` from
+  `dependencies` to `peerDependencies` to prevent duplicate CodeMirror state
+  instances, and moved `codemirror` to `devDependencies`. Consumers using strict
+  package managers should ensure `@codemirror/state` and `@codemirror/view` are
+  listed in their own `package.json`.
+- **Breaking:** Added an `exports` map to `package.json` exposing only the
+  package root (`"."`). Deep imports into `dist/*` are no longer supported.
+- Updated development tooling: migrated from ESLint and Prettier to `oxlint` and
+  `oxfmt`, upgraded to TypeScript 7, Vite 8, and Cypress 16.
+
 ## 0.3.0
 
 - Support `@automerge/automerge-repo` 3.x. The `DocHandle` interface now allows
